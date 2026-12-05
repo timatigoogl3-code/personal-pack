@@ -1,0 +1,20 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Claim auditor tests
+        run: python -m unittest discover -s skills/checkfuck/scripts -v
+      - name: Pack checker tests
+        run: python -m unittest discover -s scripts -v
+      - name: Pack check (spec, token budget, manifests)
+        run: python scripts/check_pack.py

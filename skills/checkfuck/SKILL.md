@@ -49,3 +49,18 @@ subagent's. Audit it against reality, not against how confident it sounded.
 
 Use the audit table from `references/self-check.md`, then the corrected
 artifact. Keep it short: the table, the position, the fix.
+
+## Script
+
+`scripts/audit_claims.py` extracts the claims from a previous answer and flags
+the ones with no evidence nearby. It is a deterministic first pass, not the
+audit itself: run it, then check every `SUSPECT` for real.
+
+```bash
+python scripts/audit_claims.py answer.md            # markdown table
+cat answer.txt | python scripts/audit_claims.py -   # stdin
+python scripts/audit_claims.py answer.md --json     # machine output
+```
+
+Exit code is 1 when any claim is `SUSPECT`. Tests:
+`python -m unittest discover -s scripts`.

@@ -29,6 +29,27 @@ The same work after `checkfuck`:
 
 The audit ends with the corrected artifact, not an apology: the failing test is fixed, then rerun.
 
+`checkfuck` ships `audit_claims.py`, the deterministic first pass: it pulls the claims out of an answer and flags the ones with no command, path, or output near them. It is a scanner, not the audit. You still check every flagged claim for real.
+
+## Does it hold up
+
+| Check | Result |
+| --- | --- |
+| Spec validity (name, description, frontmatter, manifests) | 5/5 skills pass |
+| Claim auditor tests | 14 pass |
+| Pack checker tests | 7 pass |
+| Context budget, measured | 1,681 body tokens for all five skills, largest 407 |
+
+Reproduce it yourself:
+
+```bash
+python -m unittest discover -s skills/checkfuck/scripts
+python -m unittest discover -s scripts
+python scripts/check_pack.py
+```
+
+What is not measured yet: trigger rates against a live model. The query sets are in `evals/` next to each skill, and the README does not claim a number for them.
+
 ## The five skills
 
 | Skill | Use it when |
