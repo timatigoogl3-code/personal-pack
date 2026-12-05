@@ -1,6 +1,6 @@
 ---
 name: ask-tool
-description: Use when you must ask the user a question through an interactive choice tool (ask_user_question or ask_question) - picking an approach, clarifying ambiguous requirements before a large or destructive task, or a product decision. Turns a vague question into 2-4 structured options with real trade-offs and a recommended default.
+description: Use when you must ask the user a question through an interactive choice tool (ask_user_question or ask_question) - picking an approach, clarifying ambiguous requirements before a large or destructive task, or a product decision. Turns a vague question into 2-4 structured options with real trade-offs and a recommended default. Only for a concrete decision with real options: not for open-ended "ask me anything" invitations, and not to hand back a decision the user asked you to make.
 license: MIT
 metadata:
   author: personal-pack

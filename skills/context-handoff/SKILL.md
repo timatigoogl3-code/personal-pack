@@ -1,6 +1,6 @@
 ---
 name: context-handoff
-description: Use when a session is getting long, when you are about to lose context, or when the user asks to continue later or in a new chat. Writes a compact handoff brief - goal, state, decisions, what was verified, open questions, next step - so the work can resume without re-reading everything.
+description: Use when a session is getting long, when you are about to lose context, when you are handing work to a subagent or another agent, or when the user asks to continue later or in a new chat - a forward-looking handoff, not a recap of what was already said. Writes a compact brief - goal, state, decisions, what was verified, open questions, next step - so the work can resume without re-reading everything.
 license: MIT
 metadata:
   author: personal-pack
