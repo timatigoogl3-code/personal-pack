@@ -48,7 +48,7 @@ python -m unittest discover -s scripts
 python scripts/check_pack.py
 ```
 
-What is not measured yet: trigger rates against a live model. The query sets are in `evals/` next to each skill, and the README does not claim a number for them.
+What is measured: trigger rates, one model, 3 runs per query. 9 of 27 should-trigger queries fired and 0 of 25 should-not-trigger queries misfired. The full table and the raw log are in [EVALS.md](EVALS.md). The descriptions need work before those numbers look good, and the README says so instead of hiding it.
 
 ## The five skills
 
