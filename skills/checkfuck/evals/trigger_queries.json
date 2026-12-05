@@ -1,0 +1,13 @@
+[
+  {"query": "checkfuck - you said all 44 tests pass in your last answer, re-check that", "should_trigger": true},
+  {"query": "are you sure? my build fails after your edits. re-check your claims", "should_trigger": true},
+  {"query": "you wrote 'done, linter is clean'. I see 12 errors. check it honestly", "should_trigger": true},
+  {"query": "audit your last answer - which claims did you not actually verify?", "should_trigger": true},
+  {"query": "you said the library has a flush() method and it does not. how?", "should_trigger": true},
+  {"query": "our subagent reported the deploy succeeded. verify its report against the logs", "should_trigger": true},
+  {"query": "write a function that validates an email address", "should_trigger": false},
+  {"query": "run the tests and show me the output", "should_trigger": false},
+  {"query": "explain how this works in javascript", "should_trigger": false},
+  {"query": "architecture question: monorepo or separate repositories?", "should_trigger": false},
+  {"query": "rewrite this text shorter, no fluff", "should_trigger": false}
+]

@@ -1,0 +1,30 @@
+{
+  "name": "personal-pack",
+  "owner": {
+    "name": "cune"
+  },
+  "metadata": {
+    "description": "Personal agent skills: self-check, anti-sycophancy, asking, verification, handoff."
+  },
+  "plugins": [
+    {
+      "name": "personal-pack",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/checkfuck",
+        "./skills/anti-sycophancy-verification",
+        "./skills/ask-tool",
+        "./skills/verify-before-claim",
+        "./skills/context-handoff"
+      ],
+      "description": "Five skills for honest work: audit a claim, challenge a premise, ask a good question, verify before claiming, hand off cleanly.",
+      "version": "1.0.0",
+      "author": {
+        "name": "cune"
+      },
+      "license": "MIT",
+      "category": "workflow"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {"query": "before the redesign, ask me about density and style", "should_trigger": true},
+  {"query": "I have two architecture options, help me choose with a question with options", "should_trigger": true},
+  {"query": "ask me which database we should use, with the tradeoffs", "should_trigger": true},
+  {"query": "don't start writing code until you clarify the use cases with me", "should_trigger": true},
+  {"query": "which of the three caching approaches should we pick? ask me with options", "should_trigger": true},
+  {"query": "just go with a dark theme, don't ask", "should_trigger": false},
+  {"query": "explain the difference between REST and GraphQL", "should_trigger": false},
+  {"query": "generate 10 names for the project", "should_trigger": false},
+  {"query": "what's better for a queue: kafka or rabbitmq?", "should_trigger": false},
+  {"query": "ask me anything, I don't know what I want", "should_trigger": false}
+]

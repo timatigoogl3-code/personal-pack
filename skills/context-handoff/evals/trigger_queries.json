@@ -1,0 +1,12 @@
+[
+  {"query": "this session is long, let's save the state and continue later", "should_trigger": true},
+  {"query": "start a new chat and continue from where we stopped", "should_trigger": true},
+  {"query": "summarize where we are so I can continue tomorrow", "should_trigger": true},
+  {"query": "write a handoff brief: what's done, what's decided, what's next", "should_trigger": true},
+  {"query": "hand this task to another agent with the context", "should_trigger": true},
+  {"query": "continue from where you stopped", "should_trigger": false},
+  {"query": "remind me what we discussed at the start", "should_trigger": false},
+  {"query": "shorten this long document to one page", "should_trigger": false},
+  {"query": "how does context compaction work?", "should_trigger": false},
+  {"query": "start a new task from scratch: write a backup script", "should_trigger": false}
+]

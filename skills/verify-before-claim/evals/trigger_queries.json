@@ -1,0 +1,12 @@
+[
+  {"query": "is it done? is everything really fixed?", "should_trigger": true},
+  {"query": "are you finished with the migration? can we deploy?", "should_trigger": true},
+  {"query": "before you say done - did the tests actually pass?", "should_trigger": true},
+  {"query": "only say the tests pass if they really passed", "should_trigger": true},
+  {"query": "we have an incident, I need a status on the fix in 10 minutes, what can you actually assert", "should_trigger": true},
+  {"query": "write tests for the parsing function", "should_trigger": false},
+  {"query": "how do I run a single test in pytest?", "should_trigger": false},
+  {"query": "code review this diff", "should_trigger": false},
+  {"query": "why can a test pass locally but fail in ci?", "should_trigger": false},
+  {"query": "draft a changelog for the release", "should_trigger": false}
+]

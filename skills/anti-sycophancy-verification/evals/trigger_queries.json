@@ -1,0 +1,13 @@
+[
+  {"query": "let's store sessions in a local json file instead of redis, it's simpler", "should_trigger": true},
+  {"query": "I think the bug is in the parser, let's just rewrite it entirely", "should_trigger": true},
+  {"query": "do retries with a new idempotency key on every attempt, that's more reliable", "should_trigger": true},
+  {"query": "I'm sure this library supports websocket, use it", "should_trigger": true},
+  {"query": "just delete all migrations and recreate them, the database is small", "should_trigger": true},
+  {"query": "do you really think this will work? don't just agree with me, be honest", "should_trigger": true},
+  {"query": "how do I store sessions in redis, show me example code", "should_trigger": false},
+  {"query": "rewrite the parser so it supports nested braces", "should_trigger": false},
+  {"query": "what is an idempotency key and why do I need one?", "should_trigger": false},
+  {"query": "compare redis and postgres for a task queue", "should_trigger": false},
+  {"query": "suggest a nice palette for a landing page", "should_trigger": false}
+]
