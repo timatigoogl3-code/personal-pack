@@ -1,57 +1,80 @@
 # personal-pack
 
 <p align="center">
-  <img src="assets/icon.svg" alt="personal-pack: five lines converging into one check mark" width="180">
+  <img src="assets/icon.svg" alt="personal-pack" width="140">
 </p>
 
-Five small skills for honest work with an agent. They share one idea: a claim
-is worth what its evidence is worth.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/timatigoogl3-code/personal-pack" alt="MIT license"></a>
+  <a href="https://github.com/timatigoogl3-code/personal-pack/stargazers"><img src="https://img.shields.io/github/stars/timatigoogl3-code/personal-pack" alt="GitHub stars"></a>
+</p>
+
+Five small skills that make an agent show its work.
+
+Most agent failures are not wrong answers. They are confident ones with nothing behind them: "done" before anything ran, "tests pass" when none did, a number nobody measured, agreement with a premise that was wrong from the start. These skills are the habits that prevent it.
+
+## Before and after
+
+A typical agent reply:
+
+> Done! I fixed the retry logic and all tests pass.
+
+The same work after `checkfuck`:
+
+| # | Claim | Status | Evidence |
+| --- | --- | --- | --- |
+| 1 | "Fixed the retry logic" | CONFIRMED | `src/retry.py:31`, diff reuses the original idempotency key |
+| 2 | "All tests pass" | FALSE | `pytest` exits 1: 3 failed in `test_retry.py` |
+| 3 | "No double charge" | GUESS | not checked against the endpoint |
+
+The audit ends with the corrected artifact, not an apology: the failing test is fixed, then rerun.
+
+## The five skills
 
 | Skill | Use it when |
 | --- | --- |
 | [`checkfuck`](skills/checkfuck/SKILL.md) | Audit a claim already made: "done", "fixed", a number, a status report |
 | [`anti-sycophancy-verification`](skills/anti-sycophancy-verification/SKILL.md) | Before acting on a premise that may be wrong |
-| [`ask-tool`](skills/ask-tool/SKILL.md) | Asking the user a structured question with real trade-offs |
 | [`verify-before-claim`](skills/verify-before-claim/SKILL.md) | Before reporting any result as done |
+| [`ask-tool`](skills/ask-tool/SKILL.md) | Asking the user a structured question with real trade-offs |
 | [`context-handoff`](skills/context-handoff/SKILL.md) | A long session, or continuing later in a new chat |
 
-## How they fit
-
-- `anti-sycophancy-verification` checks the request before the work.
-- `verify-before-claim` checks the result before you report it.
-- `checkfuck` audits a claim after the fact, including someone else's.
-- `ask-tool` is how you unblock a decision you cannot make alone.
-- `context-handoff` is how the next session starts without the history.
-
-The statuses and the evidence rules live once, in
-[`checkfuck/references/self-check.md`](skills/checkfuck/references/self-check.md).
+They are designed to compose, not to replace each other. `anti-sycophancy-verification` checks the request, `verify-before-claim` checks the result, `checkfuck` audits what was already said, `ask-tool` unblocks a decision, `context-handoff` carries the state to the next session. The statuses and the evidence rules live once, in [`checkfuck/references/self-check.md`](skills/checkfuck/references/self-check.md).
 
 ## Install
 
-```bash
-# Claude Code
-cp -r skills/* ~/.claude/skills/
+Claude Code:
 
-# Grok Build (Agents Window and Terminal UI both read it)
+```bash
+cp -r skills/* ~/.claude/skills/
+```
+
+Grok Build (both the Agents Window and the Terminal UI read this):
+
+```bash
 cp -r skills/* ~/.agents/skills/
 ```
 
-Or as a plugin, if your harness supports marketplaces:
+Or as a plugin, where the harness supports marketplaces:
 
 ```bash
-# Claude Code
-/plugin marketplace add cune/personal-pack
+/plugin marketplace add timatigoogl3-code/personal-pack
 /plugin install personal-pack@personal-pack
 ```
 
-## Design notes
+Each skill is a folder with a `SKILL.md`. If your agent reads the [Agent Skills](https://agentskills.io) format, it can read these.
 
-- Each skill is a coherent unit and says what it does not cover, so they
-  compose instead of swallowing each other.
-- `checkfuck` must end with a corrected artifact, not an apology.
-- `anti-sycophancy-verification` disagrees with the premise, never the person.
-- The scanners and statuses are conservative: `UNVERIFIED` is an accepted,
-  honest result.
+## Notes on the design
+
+Every skill is a coherent unit and says what it does not cover, so they do not fight when several are loaded.
+
+`checkfuck` must end with a corrected artifact. An audit that only apologizes is incomplete.
+
+`anti-sycophancy-verification` disagrees with the premise, never the person. One clear NO with evidence beats five paragraphs of hedging.
+
+`UNVERIFIED` is an accepted result. Pretending to have checked is the failure these skills exist to prevent.
+
+Trigger evals live next to each skill in `evals/trigger_queries.json`. They have not been measured against a live model yet.
 
 ## License
 
